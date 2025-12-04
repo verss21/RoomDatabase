@@ -9,6 +9,7 @@ import com.example.roomdatabase.repositori.AplikasiSiswa
 import com.example.roomdatabase.viewmodel.DetailViewModel
 import com.example.roomdatabase.viewmodel.EntryViewModel
 import com.example.roomdatabase.viewmodel.HomeViewModel
+import com.example.roomdatabase.viewmodel.EditViewModel  // TAMBAHKAN IMPORT INI
 
 object PenyediaViewModel{
     val Factory = viewModelFactory{
@@ -20,6 +21,13 @@ object PenyediaViewModel{
         }
         initializer {
             DetailViewModel(
+                this.createSavedStateHandle(),
+                aplikasiSiswa().container.repositoriSiswa
+            )
+        }
+        // TAMBAHKAN INI ⬇️⬇️⬇️
+        initializer {
+            EditViewModel(
                 this.createSavedStateHandle(),
                 aplikasiSiswa().container.repositoriSiswa
             )
